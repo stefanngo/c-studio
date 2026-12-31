@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+:root {
+  /* Muted Sage & Botanical Paper (Calm Low-Glare Light Mode) */
+  --bg-canvas: #f2f4ef;
+  --bg-surface: #f9faf7;
+  --bg-subtle: #e7ece5;
+  --bg-elevated: #fcfdf9;
+  --border: #d4ded3;
+  --border-strong: #b6c4b5;
+
+  --text-primary: #1e2621;
+  --text-secondary: #435048;
+  --text-muted: #5d6c63;
+
+  /* Single Focal Calm Study Accent: Deep Forest Sage */
+  --accent: #2d6a4f;
+  --accent-hover: #22543d;
+  --accent-soft: rgba(45, 106, 79, 0.09);
+  --accent-border: rgba(45, 106, 79, 0.34);
+
+  /* Semantic Status Only (Restrained, High-Contrast) */
+  --pass: #27734d;
+  --pass-soft: rgba(39, 115, 77, 0.1);
+  --warn: #966519;
+  --warn-soft: rgba(150, 101, 25, 0.11);
+  --fail: #b24846;
+  --fail-soft: rgba(178, 72, 70, 0.1);
+
+  /* Secondary Technical Ink (Muted Spruce-Slate) */
+  --violet: #3b5b76;
+  --violet-soft: rgba(59, 91, 118, 0.09);
+
+  /* Code Surfaces & Neutral Low-Glare Inline Code Tokens */
+  --code-bg: #ebf0ea;
+  --code-inline-bg: rgba(45, 79, 64, 0.085);
+  --code-inline-ink: #224436;
+
+  /* Scratch-inspired Editorial Block Accents (harmonized botanical palette) */
+  --blk-ctrl-bg: rgba(45, 106, 79, 0.09);
+  --blk-ctrl-border: rgba(45, 106, 79, 0.44);
+  --blk-mem-bg: rgba(59, 91, 118, 0.1);
+  --blk-mem-border: rgba(59, 91, 118, 0.46);
+  --blk-var-bg: rgba(74, 116, 72, 0.09);
+  --blk-var-border: rgba(74, 116, 72, 0.44);
+  --blk-io-bg: rgba(150, 101, 25, 0.1);
+  --blk-io-border: rgba(150, 101, 25, 0.44);
+
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(24, 34, 28, 0.08);
+  --body-leading: 1.78;
+  --body-tracking: 0;
+}
+
+.dark {
+  /* Matte Pine-Charcoal (Low-Glare Dark Mode) */
+  --bg-canvas: #141917;
+  --bg-surface: #1b221f;
+  --bg-subtle: #232b27;
+  --bg-elevated: #2a342f;
+  --border: #303b35;
+  --border-strong: #46564d;
+
+  --text-primary: #e6ede8;
+  --text-secondary: #b7c4bc;
+  --text-muted: #8b9a91;
+
+  /* Calm Eucalyptus Accent */
+  --accent: #6db894;
+  --accent-hover: #82c8a7;
+  --accent-soft: rgba(109, 184, 148, 0.13);
+  --accent-border: rgba(109, 184, 148, 0.36);
+
+  --pass: #72c498;
+  --pass-soft: rgba(114, 196, 152, 0.13);
+  --warn: #d8a855;
+  --warn-soft: rgba(216, 168, 85, 0.14);
+  --fail: #d97a76;
+  --fail-soft: rgba(217, 122, 118, 0.14);
+
+  --violet: #8cb0cf;
+  --violet-soft: rgba(140, 176, 207, 0.12);
+
+  /* Calm Pine Code Surface & Soft Neutral-Mist Inline Code Tokens */
+  --code-bg: #171d1a;
+  --code-inline-bg: rgba(140, 175, 158, 0.13);
+  --code-inline-ink: #c6dfd2;
+
+  --blk-ctrl-bg: rgba(109, 184, 148, 0.13);
+  --blk-ctrl-border: rgba(109, 184, 148, 0.48);
+  --blk-mem-bg: rgba(140, 176, 207, 0.14);
+  --blk-mem-border: rgba(140, 176, 207, 0.48);
+  --blk-var-bg: rgba(139, 184, 132, 0.13);
+  --blk-var-border: rgba(139, 184, 132, 0.46);
+  --blk-io-bg: rgba(216, 168, 85, 0.14);
+  --blk-io-border: rgba(216, 168, 85, 0.48);
+
+  --shadow-sm: none;
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --body-leading: 1.82;
+  --body-tracking: 0.005em;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  caret-color: var(--accent);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", "Lora", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Vietnamese diacritics (ằ, ệ, ợ, ư...) render cleanly with Lora editorial serif */
+:lang(vi) .font-editorial {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-measure {
+  max-width: 70ch;
+  line-height: var(--body-leading);
+}
+
+/* Explicit reading rhythm so Tailwind text-sm / text-xs never crush multi-line prose */
+.prose-copy {
+  font-size: 0.96875rem; /* 15.5px */
+  line-height: var(--body-leading);
+  color: var(--text-primary);
+}
+
+.prose-copy-sm {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.75;
+}
+
+.prose-copy-xs {
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.7;
+}
+
+/* Lesson section heading rhythm: generous top separation, clear breathing space below */
+.lesson-h2 {
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.1875rem; /* 19px */
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin: 0 0 0.9rem 0;
+}
+
+.lesson-h3 {
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--accent);
+  margin: 0 0 0.75rem 0;
+}
+
+/* Editorial flat surface with crisp hairline rule */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Inline code tokens: soft neutral-sage tint so consecutive lines never collide or glare */
+.inline-code {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  font-weight: 500;
+  color: var(--code-inline-ink);
+  background-color: var(--code-inline-bg);
+  border-radius: 3px;
+  padding: 0.05em 0.36em;
+  line-height: 1.2;
+  vertical-align: baseline;
+  white-space: break-spaces;
+  word-break: break-word;
+}
+
+/* CodeMirror sizing inside split-pane IDE */
+.cm-editor {
+  height: 100%;
+  font-size: 13.5px;
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.cm-scroller {
+  overflow: auto;
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.cm-focused {
+  outline: none !important;
+}
+
+/* Subtle editorial scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
