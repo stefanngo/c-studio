@@ -61,7 +61,7 @@ export const RosettaPage: React.FC = () => {
         <p className="prose-copy-sm text-[var(--text-secondary)] m-0 max-w-3xl">
           {isVi
             ? 'Bức tranh tổng thể và 20 mẫu chuyển đổi phổ biến nhất giúp người đã biết Python nhìn ngay cách viết C an toàn, kèm bẫy bộ nhớ cần tránh.'
-            : 'The big-picture mental shift plus 20 side-by-side patterns translating everyday Python into safe, exam-ready C — with the exact trap to avoid in each case.'}
+            : 'Find a Python pattern you know. Compare it with the C version and see which mistake to watch for.'}
         </p>
       </div>
 

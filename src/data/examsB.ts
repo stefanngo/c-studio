@@ -19,7 +19,7 @@ export const EXAMS_PART_B: ExamProblem[] = [
     durationMinutes: 90,
     totalPoints: 10,
     summary:
-      'Step-up dynamic string & `char **` exam: read arbitrary-length lines via `realloc`, filter tagged log lines, replace every occurrence of a substring (shorter or longer) with exact-size `malloc`, and sort + deduplicate `char **` in place with `qsort` and zero leaks.',
+      'Store log lines in `char **` and grow long lines with `realloc`. Filter by tag. Use `malloc` to fit each replacement string, whether shorter or longer. Sort with `qsort`, remove duplicates in place, and free unused memory.',
     whenToTake:
       'Take after E1/E2 to sharpen dynamic strings (`char **`), `realloc`, `qsort` over string pointers, and leak-free replacement.',
     syllabusTopics: ['Strings', 'Dynamic Memory', 'Double Pointers', 'Function Pointers', 'I/O & Parsing'],
@@ -268,7 +268,7 @@ int main(void) {
     durationMinutes: 120,
     totalPoints: 10,
     summary:
-      'Mixed comprehensive 120-min dress rehearsal synthesizing Lecture 8 flat `struct Tensor` indexing, arbitrary axis reduction via function pointers (`sum`/`max`/`min`), axis-0 sub-tensor slicing, and 2D 3×3 zero-padded convolution.',
+      'Practice the Lecture 8 tensor tasks in this 120-minute exam. Index a flat `struct Tensor`, reduce along an axis with `sum`, `max`, or `min`, and take a slice along axis 0. Apply a 3×3 convolution using zeros outside the image.',
     whenToTake:
       'Run in Closed-Book 120-min Mode during your final 48 hours to rehearse flat N-D arrays, callbacks, and numerical kernels together.',
     syllabusTopics: ['Arrays & 2D', 'Structs', 'Function Pointers', 'Dynamic Memory', 'Preprocessor & Bitwise'],
@@ -550,7 +550,7 @@ int main(void) {
     durationMinutes: 120,
     totalPoints: 10,
     summary:
-      'Mixed comprehensive 120-min capstone combining recursive Binary Search Trees (insert, height, k-th smallest, 2-child delete, post-order free) AND recursive dynamic `char **` 2D grid flood-fill & connected component analysis.',
+      'In this 120-minute exam, insert keys into a binary search tree, find its height and k-th smallest key, delete a node with two children, and free the tree in post-order. Use recursive flood fill to identify connected regions in a dynamic `char **` grid.',
     whenToTake:
       'Take as your final full-length closed-book dress rehearsal before exam day, then upsolve every missed edge case!',
     syllabusTopics: ['Functions & Recursion', 'Structs', 'Dynamic Memory', 'Arrays & 2D', 'Double Pointers'],

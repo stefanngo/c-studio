@@ -19,7 +19,7 @@ export const EXAMS_PART_A: ExamProblem[] = [
     durationMinutes: 60,
     totalPoints: 10,
     summary:
-      'The exact official VGU Programming 1 Mock Exam (`mock exam/`): allocate/read/free an `int **a` matrix, find row-major-first min/max, rotate 90° clockwise `k` times (up to `2e9`), extract a sub-matrix, and remove a row + column in place with `memmove` + `realloc`.',
+      'In the official matrix exam (`mock exam/`), allocate, read, and free an `int **a` matrix. Find the first minimum and maximum in row order. Rotate clockwise by 90° `k` times (up to `2e9`) and extract a submatrix. Use `memmove` and `realloc` to remove a row and column in place.',
     whenToTake:
       'Start here first right after finishing Labs 1–4. Master the q1.h / main.c / q1.c exam workflow and diff grading.',
     syllabusTopics: ['Arrays & 2D', 'Double Pointers', 'Dynamic Memory', 'I/O & Parsing'],
@@ -338,7 +338,7 @@ int main(void)
     durationMinutes: 60,
     totalPoints: 10,
     summary:
-      'Mock-level companion covering structs, dynamic `realloc` arrays, `sscanf` parsing, `qsort` comparators, case-insensitive string filtering, and in-place `memmove` removal.',
+      'Store records in a struct array that grows with `realloc`. Read fields with `sscanf`, sort with `qsort`, and filter strings regardless of case. Remove records in place with `memmove`.',
     whenToTake:
       'Take second to test structs, strings, and `qsort` at the same difficulty level as the official mock exam.',
     syllabusTopics: ['Structs', 'Strings', 'Function Pointers', 'Dynamic Memory', 'I/O & Parsing'],
@@ -604,7 +604,7 @@ int main(void) {
     durationMinutes: 90,
     totalPoints: 10,
     summary:
-      'Step-up pointer exam: build a singly linked list of transactions, remove nodes with a predicate function pointer and `Node **` double-pointer mutation, reverse a 1-based sublist `[L..R]` in place, and merge + collapse duplicate IDs with zero leaks.',
+      'Build a linked list of transactions. Use a predicate and `Node **` to remove matching nodes. Reverse the 1-based range `[L..R]` in place. Merge lists, remove duplicate IDs, and free discarded nodes.',
     whenToTake:
       'Take after passing E1/E2 if pointers, `Node **`, and heap linked-list mutations need battle-testing.',
     syllabusTopics: ['Linked Lists', 'Double Pointers', 'Function Pointers', 'Dynamic Memory', 'Structs'],

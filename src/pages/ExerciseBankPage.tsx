@@ -367,7 +367,7 @@ export const ExerciseBankPage: React.FC<ExerciseBankPageProps> = ({
               </>
             ) : (
               <>
-                60 C problems ranked from <strong>800 to 2000 Elo</strong> ({easyCount} Easy · {modCount} Moderate · {hardCount} Hard), each with real-world context and one subtle catch to sharpen your code habits.
+                Choose from 60 C problems rated <strong>800 to 2000 Elo</strong> ({easyCount} Easy · {modCount} Moderate · {hardCount} Hard). Higher ratings mean harder problems.
               </>
             )}
           </p>

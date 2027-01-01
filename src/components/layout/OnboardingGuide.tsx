@@ -28,9 +28,9 @@ const TOUR_STOPS: Record<LanguageMode, TourStop[]> = {
       nav: 'dashboard',
       title: '1. Dashboard & Planner',
       whatItIs:
-        'Shows your readiness across all 13 exam topics, your daily schedule, and any missed questions waiting in your Review Queue.',
+        'See what to study today and which questions to try again.',
       whenToUse:
-        'Open this at the start of a session and click Next up to pick up where you left off.',
+        'At the start of each session, select “Next up” to continue where you left off.',
       examLink:
         'Updates right away when you change your exam date, daily study hours, or Beginner / Python track.',
     },
@@ -39,7 +39,7 @@ const TOUR_STOPS: Record<LanguageMode, TourStop[]> = {
       nav: 'curriculum',
       title: '2. Curriculum',
       whatItIs:
-        'Scrollable lessons with worked traces, inline C fill-in exercises, and a collapsible lesson list. Beginners start at Module 0A; Python learners start at Module 0B.',
+        'Start with Module 0A if you are new to programming, or 0B if you know Python. Follow an example, then fill in the missing C code.',
       whenToUse:
         'Read one lesson before opening its matching lab or drill.',
       examLink:
@@ -50,20 +50,20 @@ const TOUR_STOPS: Record<LanguageMode, TourStop[]> = {
       nav: 'visualizers',
       title: '3. Hardware Visualizers',
       whatItIs:
-        'Six diagrams (GCC build, bits, pointers, 2D arrays, structs/lists/BST, call stack) synced line by line with C code.',
+        'Step through C code and watch each line change the diagram.',
       whenToUse:
         'Open whenever pointers, `int **`, struct padding, or recursion feel abstract.',
       examLink:
-        'Complete the short tasks under each diagram to check your mental model of RAM.',
+        'Use the tasks below each diagram to predict what changes in memory when the next line runs.',
     },
     {
       anchor: 'nav-drills',
       nav: 'drills',
       title: '4. Mindset Drills',
       whatItIs:
-        'Snap nested C blocks (`for`, `if`, `malloc`, `free`) to watch live Stack/Heap RAM, catch Python-to-C bugs, and drill heap cleanup order.',
+        'Build loops (`for`) and conditions (`if`) from blocks. Watch what happens when you request memory with `malloc` and release it with `free`.',
       whenToUse:
-        'Spend 10–15 minutes here daily before writing code from a blank editor.',
+        'Spend 10–15 minutes on drills each day before writing code on your own.',
       examLink:
         'Trains the bounds checks, loop guards, and leak-free cleanup graded in `q1.c`.',
     },
@@ -72,7 +72,7 @@ const TOUR_STOPS: Record<LanguageMode, TourStop[]> = {
       nav: 'exercises',
       title: '5. Official Labs & Exercise Bank',
       whatItIs:
-        'All 7 VGU labs and 60 rated exercises with an interactive Linux GCC terminal, Tabbed or Full Scroll layouts, and Plan & Sketch blocks.',
+        'Practice writing C with seven course labs and 60 exercises. Each workspace has a terminal where you can compile and test your code.',
       whenToUse:
         'Your main coding space. Compile manually with flags in the terminal, then run all tests to verify edge cases.',
       examLink:
@@ -83,9 +83,9 @@ const TOUR_STOPS: Record<LanguageMode, TourStop[]> = {
       nav: 'exams',
       title: '6. Exam Arena, man 3 & Rosetta',
       whatItIs:
-        'Six timed 60-minute mocks (Baseline, Step-Up, Mixed) with read-only `q1.h`/`main.c`, blank scratch paper, and `man 3` only. Use the Rosetta Appendix outside exams to look up Python-to-C equivalents.',
+        'Practice exams last 60 to 120 minutes. Read `q1.h` and `main.c`, then write your answers in `q1.c`. You can use scratch paper and `man 3`.',
       whenToUse:
-        'Take E1 after Module 4, then work through E2 → E6 under the 60-minute clock.',
+        'Take E1 after Module 4. Then work through E2 to E6 using the time shown for each exam.',
       examLink:
         'Matches the real Linux exam: only `q1.c` is graded, your last submission counts, and zero memory leaks.',
     },
@@ -151,7 +151,7 @@ const TOUR_STOPS: Record<LanguageMode, TourStop[]> = {
       nav: 'exams',
       title: '6. Phòng Thi Thử, man 3 & Từ điển Python',
       whatItIs:
-        '6 đề thi thử 60 phút đúng chuẩn VGU (`q1.h`/`main.c` chỉ đọc, giấy nháp trắng, chỉ cho tra `man 3`). Ngoài giờ thi bạn có thể mở mục Từ điển Python → C ở thanh bên.',
+        '6 đề thi thử từ 60 đến 120 phút đúng chuẩn VGU (`q1.h`/`main.c` chỉ đọc, giấy nháp trắng, chỉ cho tra `man 3`). Ngoài giờ thi bạn có thể mở mục Từ điển Python → C ở thanh bên.',
       whenToUse:
         'Làm thử E1 sau khi xong Module 4, sau đó luyện lần lượt E2 → E6 bấm giờ nghiêm túc.',
       examLink:

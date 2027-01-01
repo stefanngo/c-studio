@@ -20,7 +20,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Preprocessor & Bitwise', 'Functions & Recursion'],
         beginnerIntro:
-          'When you run `gcc -Wall -g main.c q1.c -o q1`, gcc runs a 3-stage factory: (1) Preprocessor pastes `#include` headers and expands `#define` macros; (2) Compiler turns each `.c` file independently into an object file (`.o`); (3) Linker stitches `.o` files and standard libraries into one executable.',
+          'Run `gcc -Wall -g main.c q1.c -o q1` to build both files. The preprocessor expands `#include` and `#define`. GCC compiles and assembles each `.c` file into an object file (`.o`). The linker combines the object files and libraries into one program.',
         pythonBridge:
           'Python `import` loads modules dynamically at runtime. C splits every module into two files: a `.h` header (the public menu of function prototypes) and a `.c` file (the kitchen that implements them).',
         corePoints: [
@@ -53,7 +53,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 14,
         syllabusTopics: ['Types & Overflow', 'Preprocessor & Bitwise'],
         beginnerIntro:
-          'Every C numeric type occupies an exact number of bytes (`char`=1, `short`=2, `int`=4, `long`=8 on 64-bit Linux). Because bits are finite, numbers have a ceiling — exceeding it overflows!',
+          'On the course Linux system, `char` takes 1 byte, `short` takes 2, `int` takes 4, and `long` takes 8. Each type can hold only a certain range of values. Use `sizeof` to check its size.',
         pythonBridge:
           'Python `int` grows to arbitrary precision automatically (`10**100` just works). C `int` caps at `2,147,483,647` (`INT_MAX`). Computing `15!` in an `int` silently overflows, which is why Lab 1 uses `long`!',
         corePoints: [
@@ -101,7 +101,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Types & Overflow', 'Strings'],
         beginnerIntro:
-          'In C, a `char` is simply a tiny 1-byte integer holding an ASCII code: `\'0\'` is 48, `\'A\'` is 65, `\'a\'` is 97. That means you can convert a digit character `c` to its integer value with `c - \'0\'`, and lowercase to uppercase with `c - \'a\' + \'A\'`.',
+          'A `char` stores a small integer. In ASCII, `\'0\'` is 48, `\'A\'` is 65, and `\'a\'` is 97. For a digit character `c`, `c - \'0\'` gives its numeric value. For a lowercase English letter, `c - \'a\' + \'A\'` gives its uppercase code.',
         pythonBridge:
           'In Python you write `ord(c) - ord("0")` and `5 / 2 == 2.5` (float division). In C, `\'5\' - \'0\'` works directly without `ord()`, and `5 / 2` is **integer division** (`2`, truncating toward zero)!',
         corePoints: [
@@ -143,7 +143,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 10,
         syllabusTopics: ['Control Flow'],
         beginnerIntro:
-          '`switch` jumps directly to the matching integer/`char` case. Crucially, execution **falls through** into the next cases until it hits `break;` or `return;` — which is great for grouping months with 31 days (Lab 1.8), and a classic bug when forgotten!',
+          'A `switch` starts at the case matching its integer or `char` input. Execution continues into the next case unless you leave the switch with `break;` or leave the function with a return statement (`return;` in a void function).',
         pythonBridge:
           'Unlike Python’s `match/case`, C `switch` only accepts integer/character/enum expressions and does NOT automatically stop at the end of a `case` block.',
         corePoints: [
@@ -180,7 +180,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Functions & Recursion'],
         beginnerIntro:
-          'Every time a function is called, C pushes a fresh frame onto the Call Stack holding its parameters and local variables. When the function returns, that frame is popped immediately.',
+          'Each call has its own parameters and local variables. If a function calls itself, the earlier call waits. It continues from that point when the new call returns.',
         pythonBridge:
           'Just like Python, C passes arguments **by value** — a function receives a copy of every argument. Changing `x` inside `void f(int x)` never changes the caller’s variable (to modify the caller’s variable, you pass a pointer!).',
         corePoints: [
@@ -238,7 +238,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Arrays & 2D', 'Pointers'],
         beginnerIntro:
-          'An array `int a[5]` lays 5 integers side by side in RAM with zero gaps between them. Indexing `a[i]` simply jumps to `base_address + i * sizeof(int)` — C does NOT check whether `i` is inside `0..4`!',
+          '`int a[5]` stores five integers side by side. The index `i` in `a[i]` must be in `0..4`. C calculates the address as `base_address + i * sizeof(int)` without checking that range.',
         pythonBridge:
           'Python lists know their own `len(lst)` and raise `IndexError` on out-of-bounds access. C arrays forget their length when passed to a function, so you MUST pass `int n` alongside `int a[]`!',
         corePoints: [
@@ -285,7 +285,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Arrays & 2D'],
         beginnerIntro:
-          'RAM is a 1D line of bytes, not a 2D grid. C stores a fixed 2D array `int m[ROWS][COLS]` in **row-major order**: all of row 0 first, then all of row 1, and so on. Element `m[r][c]` lives at offset `r * COLS + c`.',
+          'C stores `int m[ROWS][COLS]` one row at a time. To find `m[r][c]`, skip `r` full rows, then `c` more elements. That is `r * COLS + c` elements from the start.',
         pythonBridge:
           'Python nested lists (`[[1,2],[3,4]]`) are lists of pointers to separate row objects. A C 2D array `int m[3][4]` is one flat block of 12 contiguous ints — that is why functions taking `int m[][COLS]` MUST know `COLS` at compile time!',
         corePoints: [
@@ -318,7 +318,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 14,
         syllabusTopics: ['Strings', 'Arrays & 2D'],
         beginnerIntro:
-          'C has no built-in `string` type. A C string is simply a `char` array ending with the invisible sentinel byte `\'\\0\'` (numeric value 0). A 5-letter word `"hello"` needs **6 bytes** of storage!',
+          'C represents a string with characters of type `char` rather than a separate `string` type. The word `"hello"` takes six bytes: five letters and the final zero byte (`\'\\0\'`).',
         pythonBridge:
           'You cannot compare strings with `s1 == s2` (that compares memory addresses!) and you cannot assign with `dst = src`. Use `strcmp(s1, s2) == 0` to compare and `strcpy`/`snprintf` to copy.',
         corePoints: [
@@ -360,7 +360,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 10,
         syllabusTopics: ['Preprocessor & Bitwise', 'Control Flow'],
         beginnerIntro:
-          'Never guess randomly when C output looks wrong. Follow a 3-step loop: (1) Compile with `-Wall -Wextra` and read EVERY warning; (2) Test a tiny 2×2 or 3-element case by hand; (3) Inspect intermediate values with `gdb` or `#ifdef DEBUG` prints to `stderr`.',
+          'Compile with `-Wall -Wextra` and read the warnings. Work out the expected answer for a small input. Use `gdb` or print values to `stderr` inside an `#ifdef DEBUG` block to find where the result first goes wrong.',
         pythonBridge:
           'Python gives you a crisp traceback naming the exact line and exception. C often prints nothing or says `Segmentation fault (core dumped)`. Compiling with `-g` and `-fsanitize=address` gives you Python-like line numbers for memory crashes!',
         corePoints: [
@@ -408,7 +408,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 14,
         syllabusTopics: ['Pointers'],
         beginnerIntro:
-          'A pointer is just a variable whose value is the **memory address** of another variable. `&x` means "give me x’s address"; `*p` means "follow the address in p to read or write the box it points to".',
+          'A pointer stores an address. `&x` gives the address of `x`. After `p = &x`, reading `*p` gives the value of `x`, and writing `*p = 5` changes `x` to 5.',
         pythonBridge:
           'Python cannot swap two caller `int` variables inside `swap(a, b)` because ints are immutable and passed by object reference. In C, passing `&x, &y` into `void swap(int *a, int *b)` gives the function direct keys to the caller’s stack boxes!',
         corePoints: [
@@ -450,7 +450,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Pointers', 'Arrays & 2D'],
         beginnerIntro:
-          'Adding `1` to an `int *p` does NOT add 1 byte — it advances by `1 * sizeof(int) = 4` bytes to the very next integer! Subtracting two pointers in the same array `q - p` returns the number of elements between them.',
+          'For an `int *p` pointing into an array, adding `1` moves to the next element. On the course system that is `1 * sizeof(int) = 4` bytes. For two pointers in the same array, `q - p` counts the distance in elements.',
         pythonBridge:
           'Python slices (`arr[2:]`) allocate and copy a new list. In C, `arr + 2` shifts an address directly to the 3rd element of the same buffer without copying.',
         corePoints: [
@@ -493,7 +493,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 14,
         syllabusTopics: ['Dynamic Memory', 'Pointers'],
         beginnerIntro:
-          'Stack memory is fast and automatic, but its size is fixed and it vanishes when a function returns. Heap memory (`malloc` / `calloc`) lets you ask the OS for ANY size at runtime, and it stays alive until you explicitly call `free()`.',
+          'A local array usually lasts until you leave its block. If you need storage that lasts longer, request it with `malloc` or `calloc`. Check that the request succeeded and call `free()` when you are done.',
         pythonBridge:
           'Python’s garbage collector frees unused objects automatically. In C, YOU are the garbage collector: every single `malloc` or `calloc` must have a matching `free()` on every execution path — including error paths!',
         corePoints: [
@@ -532,7 +532,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 14,
         syllabusTopics: ['Dynamic Memory', 'Pointers'],
         beginnerIntro:
-          '`realloc(ptr, new_bytes)` resizes an existing heap block — either expanding/shrinking in place or moving your data to a fresh region and freeing the old block. `memmove` safely copies overlapping memory ranges (like deleting an element in place).',
+          '`realloc(ptr, new_bytes)` resizes an allocation and may move it. Use `memmove` to shift elements when the source and destination overlap.',
         pythonBridge:
           'Python’s `list.append()` works under the hood exactly like C’s `push_back` (Lab 3.7): double capacity with `realloc` whenever `size == capacity` for O(1) amortized growth!',
         corePoints: [
@@ -578,7 +578,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 14,
         syllabusTopics: ['Double Pointers', 'Dynamic Memory', 'Arrays & 2D'],
         beginnerIntro:
-          'A double pointer `int **` is simply a pointer to a pointer. It appears in TWO essential places in VGU Programming 1: (1) letting a function modify a caller’s pointer (`allocate_int(int **p, int val)` or linked-list head insertion), and (2) representing a dynamic `rows × cols` matrix as an array of row pointers!',
+          'An `int **` points to an `int *`. A function such as `allocate_int(int **p, int val)` uses it to change the caller’s pointer. A `rows × cols` matrix can also use this type when it stores a pointer to each row.',
         pythonBridge:
           'In Python you write `grid = [[0]*cols for _ in range(rows)]`. In C, you allocate the spine `int **a = malloc(rows * sizeof(int *))`, and then allocate each row `a[i] = calloc(cols, sizeof(int))` — and free in the EXACT reverse order!',
         corePoints: [
@@ -622,7 +622,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['I/O & Parsing', 'Strings'],
         beginnerIntro:
-          'The golden rule of C input parsing: read whole lines with `fgets(buf, sizeof(buf), in)`, then parse fields from `buf` with `sscanf`! Always check the return value of `scanf`/`sscanf` — it returns how many items were actually parsed.',
+          'Read a line with `fgets(buf, sizeof(buf), in)`. Use `sscanf` to read values from `buf`. With either `scanf` or `sscanf`, check the return value to see how many fields were filled.',
         pythonBridge:
           'Python’s `input().split()` automatically strips newlines and handles any line length. In C, `fgets` keeps the trailing `\'\\n\'` in the buffer (strip it with `buf[strcspn(buf, "\\r\\n")] = \'\\0\';`), and `scanf("%d")` leaves `\'\\n\'` sitting in `stdin`!',
         corePoints: [
@@ -669,7 +669,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 10,
         syllabusTopics: ['I/O & Parsing'],
         beginnerIntro:
-          'Files in C use the exact same `FILE *` handle as `stdin`/`stdout`! Open with `fopen(path, "r")` or `"w"`, check for `NULL`, read/write with `fgets`/`fscanf`/`fprintf`, and always close with `fclose(f)`.',
+          'A `FILE *` identifies a stream, including `stdin` and `stdout`. Open a file with `fopen(path, "r")` to read, or use `"w"` to write. Check for `NULL` first. Read with `fgets` or `fscanf`, write with `fprintf`, and close with `fclose(f)`.',
         pythonBridge:
           'Python’s `with open(...) as f:` closes the file automatically even on errors. C has no `with` statement — you must call `fclose(f)` on EVERY exit path (including error returns!).',
         corePoints: [
@@ -706,7 +706,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Structs', 'Pointers'],
         beginnerIntro:
-          'A `struct` bundles related fields of different types into one contiguous memory record (like `Student { int id; char name[50]; float gpa; }`). Use `s.id` when `s` is a struct value, and `p->id` (shorthand for `(*p).id`) when `p` is a pointer to a struct.',
+          'A `struct` groups related fields, as in `Student { int id; char name[50]; float gpa; }`. Use `s.id` if `s` is a student record. If `p` points to the record, `p->id` means `(*p).id`.',
         pythonBridge:
           'Think of a `struct` as a Python `@dataclass` with fixed slots and no methods attached. Passing a large struct by value copies ALL its bytes — pass `const Student *s` to avoid copying while forbidding modification!',
         corePoints: [
@@ -739,7 +739,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 14,
         syllabusTopics: ['Linked Lists', 'Double Pointers', 'Dynamic Memory'],
         beginnerIntro:
-          'A linked list chains heap-allocated `Node` structs where each node holds `data` and a `next` pointer to the next node (or `NULL` at the tail). Insertion and deletion at the head are O(1), with no shifting needed!',
+          'Each `Node` in a linked list stores `data` and a `next` pointer. Follow `next` to visit the next node. The last node points to `NULL`. Adding or removing the first node takes constant time.',
         pythonBridge:
           'Python’s `list` is a contiguous dynamic array; linked lists are rarely written by hand in Python. In C exams, linked lists are prime territory for testing pointer rewiring and zero-leak freeing!',
         corePoints: [
@@ -786,7 +786,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Structs', 'Functions & Recursion', 'Dynamic Memory'],
         beginnerIntro:
-          'A Binary Search Tree (BST) node holds a value plus `left` and `right` child pointers, obeying the invariant: every key in `left` < node’s key < every key in `right`. In-order traversal (`left → self → right`) visits keys in sorted ascending order!',
+          'In this binary search tree, smaller keys go in the `left` subtree and larger keys go in the `right`. Visit `left → self → right` to read the keys in sorted order.',
         pythonBridge:
           'Tree recursion looks almost identical to Python, except every node lives on the heap via `malloc` and MUST be freed in **post-order** (`free left`, `free right`, then `free root`)!',
         corePoints: [
@@ -830,7 +830,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 14,
         syllabusTopics: ['Function Pointers', 'Pointers'],
         beginnerIntro:
-          'Just like variables live at memory addresses, compiled functions live at code addresses too! A function pointer lets you pass **behavior** (like `add`, `max`, or a sorting rule) as a parameter to another function.',
+          'A function pointer lets you choose which function to call. For example, passing `add` or `max` tells the same routine how to combine two values.',
         pythonBridge:
           'In Python you pass functions freely (`sorted(items, key=...)`). C requires declaring the exact signature — `typedef int (*Op)(int, int);` keeps it clean and readable!',
         corePoints: [
@@ -871,7 +871,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Arrays & 2D', 'Structs', 'Dynamic Memory'],
         beginnerIntro:
-          'How do NumPy and PyTorch store an arbitrary N-dimensional tensor without N levels of pointers? They store ONE flat 1D array `data`, plus a `shape[]` array and `ndim`! To index `(i_0, i_1, ..., i_{d-1})`, you compute one flat offset using strides.',
+          'Store the values in one flat array, `data`. Keep the number of dimensions in `ndim` and their lengths in `shape[]`. To locate `(i_0, i_1, ..., i_{d-1})`, multiply each index by its stride and add the results. A stride is the distance in elements for one step along that dimension.',
         pythonBridge:
           'This IS how `numpy.ndarray` works in C under the hood! `arr.shape` is `int *shape`, `arr.ndim` is `int ndim`, and `arr.data` is one single contiguous `malloc` block.',
         corePoints: [
@@ -904,7 +904,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 12,
         syllabusTopics: ['Preprocessor & Bitwise'],
         beginnerIntro:
-          'The preprocessor performs pure text substitution BEFORE the compiler even sees your code. That makes `#define` powerful for constants, header guards, and Debug/Release flags — and dangerous if you forget parentheses or pass `i++`!',
+          'Before compilation, the preprocessor expands macros defined with `#define`. Check the parentheses and count how often each argument appears. If a macro uses its argument twice, passing `i++` can increment `i` twice or cause undefined behavior.',
         pythonBridge:
           'Python has no preprocessor. Think of `#define` as a dumb Find-and-Replace that runs right before compiling.',
         corePoints: [
@@ -948,7 +948,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 10,
         syllabusTopics: ['Functions & Recursion', 'I/O & Parsing'],
         beginnerIntro:
-          'Every VGU exam gives you read-only `q1.h` and `main.c` plus a stubbed `q1.c` split into parts `a` through `d`. Part `a` (reading, allocating, and freeing) unlocks every later part, so verify part `a` thoroughly first.',
+          'Read `q1.h` for the required functions and `main.c` to see how they are called. Write parts `a` through `d` in `q1.c`. Test part `a` first because the later parts use its input and memory handling.',
         pythonBridge:
           'In Python you often write one big script and iterate. On the C exam, treat `q1.h` as your contract: implement one function at a time, compile after EVERY function, and submit each completed part so you always have a high-scoring compiling backup!',
         corePoints: [
@@ -986,7 +986,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 10,
         syllabusTopics: ['Dynamic Memory', 'Double Pointers'],
         beginnerIntro:
-          'Before writing any heap-allocating function, answer one question: **"Who owns the pointer I am allocating, and where is it freed?"**',
+          'When you allocate memory, decide who will free it. If a function returns allocated memory to its caller, make clear when the caller should call `free`.',
         pythonBridge:
           'In Python you never track ownership. In C, writing a 1-line mental note (`caller frees`, `mutates in place`, `does not modify src`) eliminates 90% of leaks and double frees.',
         corePoints: [
@@ -1023,7 +1023,7 @@ const CORE_MODULES: CurriculumModule[] = [
         estMinutes: 8,
         syllabusTopics: ['I/O & Parsing', 'Strings'],
         beginnerIntro:
-          'Closed-book does NOT mean you have to memorize every parameter order! On the Linux exam machine, `man 3 memmove`, `man 3 qsort`, `man 3 realloc`, and `man 3 snprintf` are allowed and give exact prototypes and headers.',
+          'Use `man 3` to look up a library function’s header, parameters, and return value. For example, run `man 3 memmove`, `man 3 qsort`, `man 3 realloc`, or `man 3 snprintf`.',
         pythonBridge:
           'Think of Linux `man 3 <func>` as your built-in offline `help()`. Practice looking up prototypes in C Studio’s `man 3` tab so checking an argument order takes a few seconds on exam day.',
         corePoints: [

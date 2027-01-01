@@ -22,27 +22,27 @@ export const MODULE_0A_BEGINNER: CurriculumModule = {
       whyItMatters:
         'A computer cannot read English or C text directly. It only runs binary instructions made of 0s and 1s. A tool called `gcc` reads your `.c` file, checks your grammar, and builds a runnable program.',
       beginnerIntro:
-        'You write your instructions in a plain text file ending in `.c`. When you run `gcc`, it translates the whole file once and saves a runnable program. Every C program begins at a function named `main`.',
+        'Save your code in a file ending in `.c`. Use `gcc` to turn it into a program you can run. When you run it, your code starts in `main`.',
       pythonBridge:
         'Python runs your script line by line through an interpreter. C compiles the whole `.c` file into native machine instructions before anything runs.',
       walkthrough: [
-        'Every runnable C file is built from three fixed parts:',
-        '1. `#include <stdio.h>` at the top loads the declarations for printing tools such as `printf` and input tools such as `scanf`.',
-        '2. `int main(void) { ... }` marks the exact entry point where the operating system starts executing. Every statement inside ends with `;`, and `{ ... }` curly braces group lines into a block.',
-        '3. `return 0;` at the bottom hands a status number back to Linux so it knows your program finished without errors. Inside `printf("Hello!\\n");`, the `\\n` starts a new line just like pressing Enter.',
+        'Read this example in three steps:',
+        '1. `#include <stdio.h>` tells the compiler how to call `printf` and `scanf`. Use `printf` to show output. Use `scanf` to read input and store it in a variable.',
+        '2. `int main(void) { ... }` marks the entry point where the operating system starts executing. Every statement inside ends with `;`, and `{ ... }` curly braces group lines into a block.',
+        '3. In `printf("Hello!\\n");`, the double quotes enclose a string. The `\\n` starts a new line. At the end of `main`, `return 0;` tells Linux the program finished successfully.',
       ],
       comparisonTable: {
-        caption: 'Three building blocks inside every C file',
+        caption: 'The parts of this program',
         headers: ['Part', 'Example', 'Job'],
         rows: [
           ['Header include', '`#include <stdio.h>`', 'Tells `gcc` what `printf` / `scanf` look like'],
-          ['Entry function', '`int main(void) { ... }`', 'First line the CPU runs when you launch `./app`'],
+          ['Entry function', '`int main(void) { ... }`', 'Where your code starts when you run `./app`'],
           ['Exit code', '`return 0;`', 'Signals clean success back to Linux and exam scripts'],
         ],
       },
       corePoints: [
         'Execution always starts on the first line inside `int main(void)`.',
-        'End every statement with `;` and wrap groups of lines in `{ ... }`.',
+        'End a call like `printf("Hi");` with `;`. Use braces `{ ... }` to group statements.',
         '`printf` never adds spaces or line breaks unless you put them in the quotes (`\\n`).',
         '`return 0;` means the program finished cleanly.',
       ],
@@ -142,7 +142,7 @@ export const MODULE_0A_BEGINNER: CurriculumModule = {
       whyItMatters:
         'A variable in C is not an abstract algebra letter. It is a physical box in memory with a fixed size. Knowing what fits inside each box prevents sudden wrong answers.',
       beginnerIntro:
-        'Picture computer memory as a long row of numbered lockers. Writing `int score = 10;` claims a 4-byte locker, labels it `score`, and puts `10` inside. Writing `int copy = score;` copies `10` into a second locker, so editing `score` later never changes `copy`.',
+        '`int score = 10;` stores the whole number 10 in a variable named `score`. With `int copy = score;`, both variables now hold `10`. Changing `score` later leaves `copy` at 10.',
       pythonBridge:
         'Python variables are labels pointing to flexible objects on the heap. A C variable is the fixed memory box itself.',
       walkthrough: [
@@ -262,7 +262,7 @@ export const MODULE_0A_BEGINNER: CurriculumModule = {
       whyItMatters:
         'Most loop bugs come from being off by one: running one step too many or stopping one step early. Tracing 3 rounds in a small table catches those mistakes in seconds.',
       beginnerIntro:
-        'C makes choices with `if (...) { ... } else { ... }` and repeats steps with `for` or `while`. For conditions, C treats `0` as **false** and any other number (`1`, `42`, even `-3`) as **true**.',
+        'Use `if (...) { ... } else { ... }` to choose between two blocks. In a condition, `0` is false. Any nonzero number is true, including `1`, `42`, and `-3`. Use `for` or `while` to repeat steps.',
       pythonBridge:
         'C puts conditions inside parentheses (`if (x > 0)`) and uses `{ ... }` braces instead of indentation. Spacing alone does not group lines in C.',
       walkthrough: [
@@ -376,7 +376,7 @@ export const MODULE_0A_BEGINNER: CurriculumModule = {
       whyItMatters:
         'On the VGU exam, you never write one giant `main()`. Instead, the exam asks you to implement 4–6 focused functions. Testing each small function on its own keeps bugs small and easy to spot.',
       beginnerIntro:
-        'A function is a small machine with inputs and one output. You hand it input values (parameters), it works with its own private boxes (local variables), and it hands back a result with `return`.',
+        'A function is a named piece of code you can call. Its parameters name the inputs. For example, `square(3)` passes in 3. The function can send a result back with `return`.',
       pythonBridge:
         'C asks you to name the return type and every parameter type up front (`int clamp(int val, int lo, int hi)`), and calling a function sends copies of its inputs.',
       walkthrough: [
@@ -485,7 +485,7 @@ export const MODULE_0B_PYTHON: CurriculumModule = {
       whyItMatters:
         'In Python, `a = 10` puts a label on a heap object managed for you. In C, `int a = 10;` is a raw 4-byte slot on the stack. Seeing that difference early makes pointers and `malloc` much simpler.',
       beginnerIntro:
-        'Declaring `int x = 10;` reserves 4 bytes in RAM holding binary `10`. Assignment copies those bits into another box.',
+        '`int x = 10;` stores `10` in an integer variable. Assigning `x` to another integer variable copies the value. You can then change either variable independently.',
       pythonBridge:
         'In Python, `x = 10; x = "hi"` moves a label to a new object. In C, `int x = 10;` locks a 4-byte integer slot permanently, and writing `int x;` without a value leaves leftover garbage inside.',
       walkthrough: [
@@ -587,7 +587,7 @@ export const MODULE_0B_PYTHON: CurriculumModule = {
       whyItMatters:
         'C math can look identical to Python, compile with zero warnings, and still fail half your tests. Four rules work differently: integer limits, `/`, `%` on negatives, and signed-vs-unsigned comparisons.',
       beginnerIntro:
-        'C numbers have a fixed size in memory, and dividing two integers drops the decimal part.',
+        'Dividing two integers gives an integer result. For example, `7 / 2` gives 3. Use `7.0 / 2` to get 3.5.',
       pythonBridge:
         'Watch four differences from Python: `int` overflows past `2,147,483,647`, `5 / 2` is `2`, `-1 % 4` is `-1`, and `-1 < strlen("hi")` is false.',
       walkthrough: [
@@ -697,7 +697,7 @@ export const MODULE_0B_PYTHON: CurriculumModule = {
       whyItMatters:
         'Python lists and strings track their own length, check bounds, and support `==` and `a[-1]`. A C array is just a bare strip of bytes in memory with none of those safeguards.',
       beginnerIntro:
-        'A C array places elements side by side in RAM. A C string is a `char` array ending with the sentinel byte `\'\\0\'`.',
+        'An array stores its elements next to each other. A C string stores `char` values in order, followed by a zero byte (`\'\\0\'`) that marks the end.',
       pythonBridge:
         'Drop five Python habits here: pass `int n` with every array, compare strings with `strcmp(s1, s2) == 0`, allocate `strlen(s) + 1` bytes for `\'\\0\'`, never use `a[-1]`, and guard every index yourself.',
       walkthrough: [
@@ -813,7 +813,7 @@ export const MODULE_0B_PYTHON: CurriculumModule = {
       whyItMatters:
         'Python manages input parsing, list resizing, and cleanup automatically. In C, you pass `&x` to `scanf`, request dynamic arrays with `malloc` or `calloc`, and release every allocation yourself with `free`.',
       beginnerIntro:
-        'When an array size is only known while the program runs, C requests heap memory with `malloc` or `calloc` and returns it later with `free`.',
+        'If you learn the size of an array while the program is running, you can request space with `malloc` or `calloc`. Check that you got the space, then use `free` when you finish with it.',
       pythonBridge:
         'Python\'s `n = int(input())` returns a value and `arr = [0] * n` frees itself later. In C, `scanf("%d", &n)` needs the address `&n`, `calloc(n, sizeof(int))` claims `n` zeroed ints on the heap, and you must call `free(arr)` before exiting.',
       walkthrough: [

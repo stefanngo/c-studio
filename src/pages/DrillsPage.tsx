@@ -647,7 +647,7 @@ export const DrillsPage: React.FC<DrillsPageProps> = ({ initialTarget }) => {
           <p className="prose-copy-sm text-[var(--text-secondary)] m-0 max-w-2xl">
             {state.language === 'vi'
               ? 'Ghép khối lệnh C kèm mô phỏng RAM trực tiếp, săn lỗi dịch sai từ Python, luyện thứ tự dọn bộ nhớ heap và tìm dòng bug.'
-              : 'Build C logic with nested blocks and live Stack/Heap RAM, catch Python-to-C translation bugs, drill heap cleanup order, and trace edge cases.'}
+              : 'Arrange C blocks and watch the stack and heap change. Practice freeing memory, tracing unusual inputs, and finding bugs in code translated from Python.'}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs font-mono tnum">
