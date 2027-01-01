@@ -158,7 +158,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate, onStar
               <BookOpen className="w-3.5 h-3.5" /> New to C? Start right here.
             </div>
             <p className="prose-copy-sm text-[var(--text-primary)] m-0">
-              Begin with the 4 short lessons in <strong>Module 0A: Starting From Zero in C</strong>. Each takes about 10 minutes, uses everyday language, and lets you fill in short lines of C before moving to full coding labs.
+              Start with <strong>Module 0A: Starting From Zero in C</strong>. In four short lessons, you’ll run a program, store values, make decisions, and write a function.
             </p>
           </div>
           <button
@@ -291,7 +291,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate, onStar
           onClick={() => setShowWorkflowGuide((v) => !v)}
           className="w-full px-4 py-2.5 bg-[var(--bg-subtle)] flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
         >
-          <span>How to Proceed Through C Studio (Recommended 4-Stage Study Loop)</span>
+          <span>What to study and in what order</span>
           <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-muted)] transition ${showWorkflowGuide ? 'rotate-180' : ''}`} />
         </button>
         {showWorkflowGuide && (
@@ -299,25 +299,25 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate, onStar
             {[
               {
                 step: '1. Learn & Visualize',
-                body: 'Read Module 0A or 0B and Modules 1–6 at your own pace, fill in inline C checks, and use Hardware Visualizers for pointers and structs.',
+                body: 'Start with 0A if you are new to coding, or 0B if you know Python. Continue through Modules 1–6. Use the diagrams to see how pointers and structs work.',
                 nav: 'curriculum' as NavSection,
                 cta: 'Open Curriculum →',
               },
               {
                 step: '2. Build Logic With Blocks',
-                body: 'Snap nested C blocks in the Block + Hardware Lab, hunt Python → C bugs, and practice heap cleanup order before writing full programs.',
+                body: 'Build a loop from blocks, find a Python-to-C bug, or practice freeing memory before you write a program.',
                 nav: 'drills' as NavSection,
                 cta: 'Open Drills →',
               },
               {
                 step: '3. Code Labs & Bank',
-                body: 'Finish all 7 official cse-labs, then practice Elo-ranked problems with the Plan & Sketch block simulator and Python → C Rosetta drawer.',
+                body: 'Complete the seven labs, then choose an exercise near your rating. Use Plan & Sketch to plan your steps or Python → C Rosetta to look up syntax.',
                 nav: 'exercises' as NavSection,
                 cta: 'Open Bank →',
               },
               {
                 step: '4. Simulate Closed-Book',
-                body: 'Take E1–E6 under a 60-minute timer with Closed-Book ON, Blank Paper Scratchpad, and only Linux man 3.',
+                body: 'Take exams E1–E6 in Closed-Book mode. Allow 60 minutes for E1–E2, 90 for E3–E4, and 120 for E5–E6. You can use the scratchpad and Linux man 3.',
                 nav: 'exams' as NavSection,
                 cta: 'Open Exam Arena →',
               },

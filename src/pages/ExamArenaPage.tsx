@@ -317,7 +317,7 @@ export const ExamArenaPage: React.FC<ExamArenaPageProps> = ({
           Tiered Exam Arena (6 Full-Length Mocks)
         </h1>
         <p className="text-sm text-[var(--text-secondary)] m-0 max-w-3xl">
-          Exact VGU Linux coding format (<code className="inline-code">q1.h</code> + <code className="inline-code">main.c</code> read-only, grade <code className="inline-code">q1.c</code> only, last submission counts, <code className="inline-code">man 3</code> allowed, optional blank Paper Scratchpad).
+          In each practice exam, read <code className="inline-code">q1.h</code> and <code className="inline-code">main.c</code> without editing them. Write your answers in <code className="inline-code">q1.c</code>. Only your last submission is graded. You can use <code className="inline-code">man 3</code> and the blank Paper Scratchpad.
         </p>
       </div>
 
@@ -343,7 +343,7 @@ export const ExamArenaPage: React.FC<ExamArenaPageProps> = ({
           <div className="space-y-1 pt-3 md:pt-0 md:pl-4">
             <div className="font-semibold text-[var(--violet)]">3. Final 48 hours before exam?</div>
             <p className="text-[var(--text-secondary)] m-0 leading-relaxed">
-              Run <strong>E5</strong> and <strong>E6</strong> in <strong>Closed-Book Mode</strong>, then spend 30 minutes upsolving any missed hidden test cases from scratch.
+              Take <strong>E5</strong> and <strong>E6</strong> in <strong>Closed-Book Mode</strong>, then spend 30 minutes working through the cases your solution missed.
             </p>
           </div>
         </div>

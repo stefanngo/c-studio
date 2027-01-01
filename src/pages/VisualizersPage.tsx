@@ -79,7 +79,7 @@ export const VisualizersPage: React.FC = () => {
           <p className="prose-copy-sm text-[var(--text-secondary)] m-0 max-w-2xl">
             {state.language === 'vi'
               ? '6 sơ đồ chạy khớp từng dòng code C. Bấm từng bước bên trái để xem stack, heap và địa chỉ đổi ra sao bên phải, rồi hoàn thành các câu thực hành bên dưới.'
-              : 'Six interactive C diagrams synced line by line with real code. Step through lines on the left, watch RAM and pointers update on the right, and check your model with the short tasks below.'}
+              : 'Step through the C code on the left. Watch the diagram on the right to see which values and pointers change. Then answer the questions below.'}
           </p>
         </div>
 

@@ -155,7 +155,7 @@ export const LabsPage: React.FC<LabsPageProps> = ({ initialLabId, onOpenManDrawe
             </>
           ) : (
             <>
-              All 7 official starter labs verbatim (<code className="inline-code">lab01.c</code> through multi-file <code className="inline-code">lab04/student</code>, <code className="inline-code">buggy.c</code>, <code className="inline-code">leaky.c</code>, and <code className="inline-code">lab03_io.c</code>). Compile manually in the GCC terminal or switch to Tabbed View to focus on one step at a time.
+              Use the original files for all seven labs (<code className="inline-code">lab01.c</code> through multi-file <code className="inline-code">lab04/student</code>, <code className="inline-code">buggy.c</code>, <code className="inline-code">leaky.c</code>, and <code className="inline-code">lab03_io.c</code>). Compile your code in the GCC terminal. Choose Tabbed View to see one panel at a time.
             </>
           )}
         </p>

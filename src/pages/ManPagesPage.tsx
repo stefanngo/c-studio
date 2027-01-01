@@ -45,7 +45,7 @@ export const ManPagesPage: React.FC = () => {
         <p className="prose-copy-sm text-[var(--text-secondary)] m-0 max-w-3xl">
           {isVi
             ? '20 hàm thư viện chuẩn C được phép tra cứu trong phòng thi Linux — có sẵn nguyên mẫu hàm, giá trị trả về và lỗi bẫy thường gặp.'
-            : 'The 20 C standard library functions available on exam day — offline, searchable, with exact prototypes, return contracts, and common gotchas.'}
+            : 'Look up any of the 20 library functions available during the exam. Each entry shows how to call the function, what it returns, and a common mistake.'}
         </p>
       </div>
 

@@ -26,7 +26,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['Basic C file structure (`main`)'],
     unlocks: 'Building `main.c` + `q1.c` in Lab 4 and every VGU coding exam',
     whyItMatters:
-      'On the VGU exam, the grader compiles its own `main.c` together with your `q1.c` using `q1.h`. Knowing which build stage failed (`undefined reference` vs syntax error) saves 15–20 minutes of guesswork.',
+      'The grader builds its own `main.c` with your `q1.c` and the declarations in `q1.h`. A syntax error tells you to check the source. An `undefined reference` tells you to check which definitions were linked.',
     walkthrough: [
       'Running `gcc -Wall -g main.c q1.c -o q1` executes three distinct stages in order:',
       '1. **Preprocessor (`gcc -E`)**: Processes every `#` line — pastes `q1.h` directly into both `.c` files and replaces `#define` macros as raw text to produce `.i` files.',
@@ -91,7 +91,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['Variables as fixed memory boxes'],
     unlocks: 'Passing Lab 1 `factorial(15)` / `fib(80)` and large `1000×1000` exam tests',
     whyItMatters:
-      'Every number in C sits in a fixed register. If a factorial, sum, or index passes that limit, C does not raise an error — it silently flips negative or loops forever.',
+      'A factorial, sum, or array index can grow beyond the range of its integer type. Choose the type before calculating. Signed overflow can produce unpredictable results.',
     walkthrough: [
       'On 64-bit Linux (the VGU exam system), remember these sizes: `char` = 1 byte, `short` = 2 bytes, `int` = 4 bytes (`-2,147,483,648` to `+2,147,483,647`), `long` = 8 bytes (up to `~9.2 × 10^18`), `double` = 8 bytes, and any pointer = 8 bytes.',
       'Signed integers use Two\'s Complement: the leftmost bit carries a negative weight (`-128` in 8-bit, `-2^31` in 32-bit). Adding `1` to `127` (`01111111`) flips to `10000000`, which reads as `-128`.',
@@ -161,7 +161,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     fastTrackForPython: true,
     fastTrackNote: 'You already know characters and division from Python — focus on the Python ↔ C diff (`\'7\' - \'0\'`, integer `/`, and negative `%`).',
     whyItMatters:
-      'Every `char` in C is just a 1-byte integer (`\'0\'` = 48, `\'A\'` = 65, `\'a\'` = 97). That makes digit parsing and letter conversion short and clean once you watch integer division and modulo.',
+      'A `char` takes one byte. In ASCII, `\'0\'` = 48, `\'A\'` = 65, and `\'a\'` = 97. You can use those codes to convert letters or digits, then use integer division and modulo to work with the numbers.',
     walkthrough: [
       'Digits `\'0\'` through `\'9\'` sit next to each other in ASCII (`48..57`). Subtracting `\'0\'` from any digit character gives its integer value: `\'7\' - \'0\' == 7`.',
       'Uppercase letters (`\'A\'..\'Z\'`) and lowercase letters (`\'a\'..\'z\'`) are each contiguous too. Convert a lowercase letter `c` to uppercase with `c - \'a\' + \'A\'` instead of memorizing `32` or `97`.',
@@ -218,7 +218,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     fastTrackForPython: true,
     fastTrackNote: 'Skip the basic `if/else` mechanics — just verify C `switch` fall-through and `&&` short-circuit guard order.',
     whyItMatters:
-      'Two small control-flow mistakes crash exam programs: omitting `break;` in a `switch` runs the next case too, and reversing `p != NULL && *p > 0` dereferences `NULL` before checking it.',
+      'Omit `break;` in a `switch` and the next case can run too. In `p != NULL && *p > 0`, the order matters: check for `NULL` before reading through it.',
     walkthrough: [
       'When `switch (m)` matches a case, C jumps to that label and keeps running downward through later cases until it hits `break;` or `return;`. Grouping `case 4: case 6: case 9: case 11: return 30;` uses this on purpose.',
       'Logical `&&` and `||` stop as soon as the outcome is known (left to right). In `if (p != NULL && p->val > 0)`, if `p` is `NULL`, C never evaluates `p->val`.',
@@ -279,7 +279,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     fastTrackForPython: true,
     fastTrackNote: 'Focus on the Call Stack Visualizer and why C crashes with `SIGSEGV` instead of Python\'s `RecursionError`.',
     whyItMatters:
-      'Seeing how the Call Stack works explains two things at once: why `swap(int a, int b)` cannot edit the caller\'s variables, and why `fib_recursive(80)` times out while `fib_loop(80)` finishes instantly.',
+      'Trace the calls to see why `swap(int a, int b)` changes local copies. Compare `fib_recursive(80)` with `fib_loop(80)` to see how repeated calls slow the recursive version.',
     walkthrough: [
       'Each function call pushes a **stack frame** onto the Call Stack holding its parameters, local variables, and return address. When `return` runs, C pops that frame and frees its local slots.',
       'A recursive function calls itself, pushing a fresh frame with a smaller input each time. It stops safely only when a **base case** ends the chain and every call moves closer to that base case.',
@@ -336,7 +336,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     fastTrackForPython: true,
     fastTrackNote: 'Focus on why `sizeof(a)` returns `8` inside functions and why `mx = 0` breaks on negative arrays.',
     whyItMatters:
-      'Two array mistakes appear in nearly every beginner submission: calling `sizeof(a)` inside a function (which gives `8`, not the length) and reading past `a[n - 1]`.',
+      'When a function receives an array as a pointer, `sizeof(a)` gives the pointer size (`8` bytes on the course system). Pass the length separately. For an array of length n, the last element is `a[n - 1]`.',
     walkthrough: [
       'Writing `int a[5] = {10, 20, 30, 40, 50};` places 5 integers side by side across 20 bytes of RAM. Reading `a[i]` jumps straight to `base + i * 4` with no bounds check.',
       'Inside the function where `nums[5]` was declared, `sizeof(nums)` is `20`. Once you pass `nums` to `void inspect(int a[], int n)`, `a` decays to an `int *` pointer, so `sizeof(a)` becomes `8`. Always pass `int n` alongside `int a[]`.',
@@ -409,7 +409,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['1D arrays and nested loops'],
     unlocks: 'Lab 2 (`max_2d`, `matmul`) and Mock Exam 2D Matrix transforms (`rotate`, `submatrix`)',
     whyItMatters:
-      'Memory is a flat 1D strip of bytes, not a 2D grid. Knowing `offset = r * COLS + c` explains why C requires `COLS` in `int m[][COLS]` and why row-first loops run far faster on `1000×1000` exam tests.',
+      'In `int m[][COLS]`, C needs `COLS` to find each row using `offset = r * COLS + c`. Visiting one row at a time keeps successive reads close together in memory. This matters for a `1000×1000` array.',
     walkthrough: [
       'Declaring `int m[3][4]` stores row `0` (4 ints), then row `1` (4 ints), then row `2` (4 ints) in one continuous block. Element `m[r][c]` lives at flat index `r * 4 + c`.',
       'In `void f(int m[][4], int rows)`, the compiler needs the column count (`4`) to calculate `r * 4 + c`, which is why the second bracket cannot be left blank.',
@@ -462,7 +462,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['1D `char` arrays and ASCII'],
     unlocks: 'Lab 2 string functions, Lab 4 `Student.name`, and exam command parsing',
     whyItMatters:
-      'Forgetting the closing `\'\\0\'` byte or allocating `strlen(s)` without `+ 1` is one of the fastest ways to trigger a memory crash on a C exam.',
+      'A copy of a string needs room for the final `\'\\0\'`. Allocate `strlen(s)` bytes `+ 1` for that last byte.',
     walkthrough: [
       'A C string is a `char` array ending with `\'\\0\'` (numeric `0`). `"hello"` has `strlen == 5`, yet needs **6 bytes** (`h`, `e`, `l`, `l`, `o`, `\\0`).',
       'Because strings are arrays, `==` compares addresses instead of letters and `=` cannot copy them. Use `strcmp(a, b) == 0` to compare, `strlen(s)` for length, and `snprintf(dst, sizeof(dst), "%s", src)` for bounded copying.',
@@ -516,7 +516,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['Multi-file gcc builds'],
     unlocks: 'Fixing `buggy.c`, `leaky.c`, and debugging calmly during timed exams',
     whyItMatters:
-      'Staring at 80 lines of C hoping a bug jumps out burns exam time. Three concrete checks (`-Wall`, a tiny hand-traced case, and `stderr`/ASan/`gdb`) locate almost any bug in under two minutes.',
+      'Compile with `-Wall` and work through a small input by hand. Print intermediate values to `stderr`, use `gdb` to inspect a variable, or run AddressSanitizer to find a memory error.',
     walkthrough: [
       'Compile with `gcc -Wall -Wextra -g` and read every warning. GCC flags uninitialized variables, accidental `if (x = 5)`, mismatched `%d`/`%ld`, and missing `return` statements before you even run the code.',
       'Never leave debug `printf` lines writing to `stdout`, because the exam grader checks `stdout` with `diff`. Put temporary prints inside `#ifdef DEBUG` writing to `stderr` so normal builds compile them away.',
@@ -572,7 +572,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['Variables as numbered memory boxes'],
     unlocks: 'Swapping values, output parameters (`matrix_minmax`), and all Lab 3–4 pointer APIs',
     whyItMatters:
-      'A pointer is just a variable that stores another variable\'s memory address. Every VGU exam uses pointers for output parameters (`int *out_min, int *out_max`) and heap structs (`Matrix *m`).',
+      'Use output parameters such as `int *out_min, int *out_max` to return more than one value. A pointer such as `Matrix *m` also lets a function work with a matrix on the heap.',
     walkthrough: [
       'Keep `&` and `*` distinct: `&x` gets the address of `x` (such as `0x7ffd1000`), and `*p` opens the box at the address stored in `p`. In a declaration (`int *p`), `*` says `p` is a pointer; in a statement (`*p = 20;`), `*` follows it.',
       'Writing `void swap(int a, int b)` fails because `a` and `b` are copies. Writing `void swap(int *a, int *b)` and calling `swap(&x, &y)` hands `swap` the real addresses of `x` and `y`, so `*a = *b;` updates `main`\'s boxes directly.',
@@ -644,7 +644,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['Pointers (`&`, `*`) and 1D arrays'],
     unlocks: 'Lab 3 pointer tasks, string scanning, and avoiding precedence bugs',
     whyItMatters:
-      '`*(p++)`, `*(++p)`, and `(*p)++` look nearly identical, yet each does something different: one moves the pointer afterward, one moves it first, and one edits the number without moving the pointer.',
+      'In `*(p++)`, read through the old pointer and advance it. In `*(++p)`, advance first and then read. In `(*p)++`, increment the value at the address and leave the pointer in place.',
     walkthrough: [
       'Pointer addition scales automatically by element size. If `int *p` is `0x1000`, then `p + 1` is `0x1004` (`+4` bytes for `int`, `+8` for `double`, `+1` for `char`).',
       'Keep these three forms clear:\n- `*(p++)` (same as `*p++`): reads `*p` first, then advances `p`.\n- `*(++p)`: advances `p` first, then reads the new `*p`.\n- `(*p)++`: keeps `p` where it is and adds `1` to the number inside `*p`.',
@@ -699,7 +699,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['Pointers and stack frames'],
     unlocks: 'Lab 3 (`leaky.c`), dynamic matrices, linked lists, and all VGU exams',
     whyItMatters:
-      'VGU exam graders run your `q1.c` under Valgrind or AddressSanitizer. Every byte you allocate with `malloc` or `calloc` must be freed cleanly with no leaks and no use-after-free.',
+      'The grader checks `q1.c` for memory errors. Release memory allocated with `malloc` or `calloc` once you finish using it. Accessing it after that is a use-after-free error.',
     walkthrough: [
       'Stack memory is small (~8 MB), fixed in size, and vanishes on `return`. **Heap memory** (`malloc` / `calloc`) can be sized at runtime from `stdin` and stays alive until you call `free(p)`.',
       '`malloc(n * sizeof(*p))` returns fast **uninitialized** bytes (leftover memory). `calloc(n, sizeof(*p))` returns **zeroed** bytes — ideal for `matrix_new` or count tables.',
@@ -771,7 +771,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['`malloc` and `free` basics'],
     unlocks: 'Lab 3 `push_back`, `lab03_io.c`, and Mock Exam Part d (`matrix_remove`)',
     whyItMatters:
-      'Deleting an element in place (`matrix_remove`) and growing dynamic arrays (`push_back`) show up on almost every exam. Both combine `memmove` for overlapping shifts and a temporary pointer for `realloc`.',
+      'When `matrix_remove` shifts entries, `memmove` handles the overlap. When `push_back` grows an array, save the result of `realloc` in a temporary pointer so a failed request leaves the original pointer intact.',
     walkthrough: [
       'Deleting index `idx` from an array slides elements `idx+1 .. n-1` one slot left onto `idx .. n-2`. Because the source and destination overlap, `memcpy` is Undefined Behavior — always use `memmove(dst, src, bytes)`.',
       '`realloc(ptr, new_bytes)` resizes a heap block (or moves it to a larger block and frees the old one). Never write `p = realloc(p, sz);` directly: if `realloc` fails, it returns `NULL` while leaving the old block allocated, so overwriting `p` leaks it.',
@@ -825,7 +825,7 @@ export const CURRICULUM_ENRICH_A: Record<string, LessonEnrichment> = {
     prerequisites: ['Pointers, `malloc`/`calloc`, and 2D arrays'],
     unlocks: 'The full VGU Mock Exam (`Matrix` with `int **a`) and double-pointer list APIs',
     whyItMatters:
-      'The VGU exam centers on `struct Matrix { int rows, cols; int **a; };`. Building the 2-level pointer grid — and freeing it in strict reverse order — accounts for a huge share of exam points.',
+      'In `struct Matrix { int rows, cols; int **a; };`, the matrix holds pointers to its rows. Free the rows before freeing the array of pointers you used to reach them.',
     walkthrough: [
       'A dynamic `Matrix` uses three heap layers: (1) the `Matrix` struct, (2) the row spine `m->a` holding `rows` pointers (`int *`, 8 bytes each), and (3) `rows` separate row arrays `m->a[0] .. m->a[rows-1]`, each holding `cols` integers (`int`, 4 bytes each).',
       'Watch two common mistakes: allocating the spine with `sizeof(int)` instead of `sizeof(int *)` (half the bytes needed on 64-bit Linux), and freeing `m->a` before freeing each `m->a[i]` (leaking every row).',

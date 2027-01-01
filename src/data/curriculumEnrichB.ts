@@ -7,7 +7,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['C strings (`\'\\0\'`) and pointers (`&`)'],
     unlocks: 'Reading commands in `main.c` (`ROTATE`, `SUB`, `REMOVE`) and `lab03_io.c`',
     whyItMatters:
-      'Many C crashes happen during input parsing before the algorithm even runs. Mixing `scanf` with `fgets` leaves stray `\'\\n\'` characters in `stdin`, and skipping `sscanf` return checks lets bad input become garbage.',
+      'After `scanf` reads a number, a newline (`\'\\n\'`) may remain in `stdin`. The next `fgets` can read just that newline. Check how many fields `sscanf` filled before using their values.',
     walkthrough: [
       'Use two clean steps for line input: first read one whole line into a fixed buffer with `fgets(line, sizeof(line), in)`, then extract fields with `sscanf(line, "%15s %d %d", cmd, &a, &b)`.',
       '`fgets` keeps the trailing `\'\\n\'` inside `line`; strip it with `line[strcspn(line, "\\r\\n")] = \'\\0\';`. Always check `sscanf`\'s return value (`if (got != 3)`) before trusting `a` and `b`.',
@@ -75,7 +75,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['`fgets` / `sscanf` and heap cleanup'],
     unlocks: 'Lab 3C (`lab03_io.c`) and `FILE *in` readers on exams',
     whyItMatters:
-      'Exam functions like `matrix_read(FILE *in)` read from a `FILE *` stream (either `stdin` or a file from `fopen`). Looping with `while (!feof(f))` silently reads the last line twice and breaks row counts.',
+      '`matrix_read(FILE *in)` can read from `stdin` or a file opened with `fopen`. Both use a `FILE *` stream. With `while (!feof(f))`, the last read may fail after the loop has started. Test the read itself before using the data.',
     walkthrough: [
       'Open a file with `FILE *f = fopen(path, "r");` and check `if (!f) return NULL;` right away. Passing `NULL` to `fgets` or `fclose` crashes immediately.',
       'Loop directly on the read call: `while (fgets(line, sizeof(line), f) != NULL)` or `while (fscanf(f, "%d", &x) == 1)`. Never use `while (!feof(f))`, because `feof(f)` turns true only *after* a read has already failed past the end.',
@@ -131,7 +131,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['Data types (`sizeof`) and pointers'],
     unlocks: 'Lab 4 (`Student`), `Matrix`, linked lists (`Node`), and trees (`TreeNode`)',
     whyItMatters:
-      'Every larger C program groups fields into a `struct`. Knowing when to use `.` vs `->` — and why reordering three fields can cut memory use by a third — helps on both Lab 4 and hardware questions.',
+      'A `struct` keeps related values together. Use `.` on a record and `->` on a pointer to one. Field order can change how much padding the compiler adds.',
     walkthrough: [
       'A `struct` places fields in sequence in RAM. Use a dot on a struct value (`s.gpa`), and an arrow on a struct pointer (`p->gpa`, shorthand for `(*p).gpa`).',
       'Passing a 64-byte `Student` by value copies all 64 bytes on every call. Passing `const Student *s` copies only an 8-byte pointer while blocking accidental edits.',
@@ -184,7 +184,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['Structs, heap `malloc`/`free`, and double pointers'],
     unlocks: 'Lab 4 (`StudentNode` list) and Step-Up Exam E3 (Linked List Ledger)',
     whyItMatters:
-      'Linked lists test pointer rewiring, `->`, and zero-leak freeing all at once. Using `Node **pp` handles head, middle, and tail deletions with one clean loop and no special head case.',
+      'Follow each `->` to see which node a link points to. With `Node **pp`, the same loop can update the head or a later link. Save the next link before freeing a node.',
     walkthrough: [
       'Each node holds `data` and `struct Node *next` (or `NULL` at the tail). Order matters: overwriting `cur->next` or calling `free(cur)` before saving `Node *nx = cur->next;` loses the rest of the list.',
       'Standard deletion feels messy because removing the **head** changes `head`, while removing another node changes `prev->next`.',
@@ -258,7 +258,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['Recursion and heap structs'],
     unlocks: 'Exam E6 (Recursive BST & Grid Explorer) and tree exercises',
     whyItMatters:
-      'BSTs combine recursion with heap pointers. Two common bugs trip up students: freeing `root` before its children (Use-After-Free), and checking only direct children when validating a BST.',
+      'To free a tree, release the children before `root`. To check whether it is a binary search tree, check each key against the limits set by all its ancestors.',
     walkthrough: [
       'A BST invariant applies to entire subtrees: every key under `root->left` is `< root->val`, and every key under `root->right` is `> root->val`.',
       'Each recursive order fits a different task:\n- **In-order (`Left → Self → Right`)**: visits keys in sorted order.\n- **Pre-order (`Self → Left → Right`)**: visits the parent first (useful for copying).\n- **Post-order (`Left → Right → Self`)**: visits children first and parent last — required for `bst_free(root)` so `root->left` and `root->right` stay valid while you read them.',
@@ -311,7 +311,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['Pointers and `const void *`'],
     unlocks: 'Lab 4 `sort_students`, generic `reduce`/`map`, and Exam E2/E4 sorting',
     whyItMatters:
-      'Writing a `qsort` comparator cleanly earns fast exam marks, whereas `return x->gpa - y->gpa;` truncates `0.4` to `0` and leaves structs unsorted.',
+      'A `qsort` comparator returns an integer. With `return x->gpa - y->gpa;`, a difference of `0.4` becomes `0`, so two different grades compare as equal.',
     walkthrough: [
       'A function\'s name decays to its code address. Defining `typedef int (*BinOp)(int, int);` gives that pointer type a readable name so you can pass `add` or `max_int` as an argument.',
       'In `qsort(base, nmemb, size, cmp)`, `qsort` passes `const void *a, const void *b` pointing to **two elements inside `base`**. Cast them back inside `cmp`: `const Student *x = (const Student *)a;`.',
@@ -364,7 +364,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['2D row-major layout and structs'],
     unlocks: 'Exam E5 (Flat N-D Tensor Pipeline) and Lecture 8 `MultiArray`',
     whyItMatters:
-      'NumPy and PyTorch store N-dimensional tensors in one flat 1D heap block (`data`) plus a `shape` array and `ndim`. Two short loops convert coordinates forward and backward for any dimension count.',
+      'A flat tensor stores its values in `data`. The `shape` array records the length of each dimension, and `ndim` gives the number of dimensions. Use these to convert between coordinates and a position in memory.',
     walkthrough: [
       'Think of a 3D shape `(2, 3, 4)` like digits on a clock where each position rolls over at its dimension size. Each step in dim 0 skips `3 × 4 = 12` slots, dim 1 skips `4`, and dim 2 skips `1`.',
       '**Forward (Horner\'s rule)**: start `flat = 0`, and for `d = 0 .. ndim - 1`, run `flat = flat * shape[d] + idx[d]`.',
@@ -421,7 +421,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['Binary numbers and the preprocessor stage'],
     unlocks: 'Header guards, `DEBUG_PRINT`, bitmask flags, and bitwise exercises',
     whyItMatters:
-      'Macros are plain text substitution before compiling: one missing pair of parentheses turns `DOUBLE(3) * 2` into `9` instead of `12`, and passing `i++` increments `i` twice.',
+      'Expand a macro on paper before using it. Missing parentheses can make `DOUBLE(3) * 2` give `9` instead of `12`. If the macro repeats its argument, passing `i++` can change `i` more than once.',
     walkthrough: [
       '`#define` runs like Find-and-Replace before `gcc` checks math order. With `#define SQR(x) x * x`, `SQR(1 + 2)` expands to `1 + 2 * 1 + 2 == 5`. Always wrap every parameter and the whole body: `#define SQR(x) ((x) * (x))`.',
       'Even with parentheses, `SQR(i++)` expands to `((i++) * (i++))` and evaluates `i++` twice. Use a `static inline` function whenever arguments might have side effects.',
@@ -482,7 +482,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['Modules 1–5'],
     unlocks: 'Reliable scores across all 6 Mock Exams and the real final',
     whyItMatters:
-      'Strong students lose exam marks mostly from workflow mistakes: editing `q1.h`, leaving a half-typed Part `d` that fails to compile at minute 59 (scoring 0), or looping `k = 2,000,000,000` times instead of `k % 4`.',
+      'Read `q1.h` for the required functions. Compile before submitting part `d` so unfinished code cannot break earlier answers. For rotations, use `k % 4` instead of repeating a step `k = 2,000,000,000` times.',
     walkthrough: [
       'Spend minutes 0–5 reading `q1.h` and `main.c` before writing code. They specify every signature, return code, and who calls `free()`.',
       'Only your last submission counts, and a compile error scores **0/10**. Finish Part `a`, compile with `gcc -Wall -Wextra -g main.c q1.c -o q1`, diff against `samples/a.out`, and submit before moving to Part `b`.',
@@ -531,7 +531,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['Dynamic memory and double pointers'],
     unlocks: 'Zero leak deductions and passing hidden corner tests',
     whyItMatters:
-      'Sample files (`samples/a.in`) only test normal inputs. Hidden grading tests target `1×1`, `1×5`, `5×1`, all-negative values, ties, invalid indices, and truncated EOF input under a memory checker.',
+      'After the sample input (`samples/a.in`), test thin matrices (`1×1`, `1×5`, `5×1`), negative values, ties, invalid indices, and input that ends early. Run a memory checker too.',
     walkthrough: [
       'Before writing any allocating or mutating function, ask: *"If this fails halfway through, is anything leaked or half-changed?"*',
       'In readers like `matrix_read`, if `fscanf` fails on cell `(2, 1)` after allocating `m`, call `matrix_free(m); return NULL;` instead of leaving `m` on the heap.',
@@ -586,7 +586,7 @@ export const CURRICULUM_ENRICH_B: Record<string, LessonEnrichment> = {
     prerequisites: ['Using C standard library functions'],
     unlocks: 'Fast, accurate closed-book lookup in the Linux terminal',
     whyItMatters:
-      'Closed-book does not mean memorizing every argument order. Linux `man 3` is permitted during the exam and shows the exact `#include`, parameter order, and failure behavior of `memmove`, `qsort`, `realloc`, and `snprintf`.',
+      'During the exam, `man 3` shows the `#include` line, argument order, and failure behavior for library functions. Practice looking up `memmove`, `qsort`, `realloc`, and `snprintf`.',
     walkthrough: [
       'Remember one argument rule across `<string.h>`: **destination comes first** (`memcpy(dst, src, n)`, `memmove(dst, src, n)`, `strcpy(dst, src)`, `snprintf(dst, sz, fmt, ...)`), matching `dst = src`.',
       'Whenever you are unsure of parameter order or edge behavior, run `man 3 realloc` in Linux (or open the `man 3` drawer right inside Exam Arena).',

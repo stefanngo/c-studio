@@ -22,15 +22,15 @@ export const ROSETTA_GRAND_SCHEME: {
 }[] = [
   {
     concept: 'Variables',
-    pythonModel: 'Name label pointing to a heap object; type can change anytime',
-    cModel: 'Fixed-size raw bytes at a memory address; type is locked at compile time',
-    examRule: 'Always initialize local variables (`int sum = 0;`) — never assume zero.',
+    pythonModel: 'A name refers to an object. Reassign the name and it can refer to a different type of object.',
+    cModel: 'A variable has a declared type that determines how its value is stored.',
+    examRule: 'Set a local variable before reading it. For example, `int sum = 0;` starts the total at zero.',
   },
   {
     concept: 'Lists & Arrays',
     pythonModel: 'Resizable list that knows its own `len(a)` and allows `a[-1]`',
-    cModel: 'Contiguous raw block; passes as pointer so functions do not know length',
-    examRule: 'Always pass `int n` alongside `int *a`, and check `0 <= i && i < n`.',
+    cModel: 'Elements sit next to each other. A function receiving a pointer to the first element needs the length too.',
+    examRule: 'Pass `int n` with `int *a`. Before using an index, check `0 <= i && i < n`.',
   },
   {
     concept: 'Strings',
@@ -41,20 +41,20 @@ export const ROSETTA_GRAND_SCHEME: {
   {
     concept: 'Memory',
     pythonModel: 'Garbage collector allocates and frees objects automatically',
-    cModel: 'Stack auto-frees on `return`; Heap needs manual `malloc`/`realloc`/`free`',
-    examRule: 'Every `malloc`/`calloc` must have a matching `free`; check `NULL` after alloc.',
+    cModel: 'Local storage ends when you leave its block, including on `return`. Manage heap storage with `malloc`, `realloc`, and `free`.',
+    examRule: 'Check for `NULL` after `malloc` or `calloc`. Call `free` when you finish using the allocation.',
   },
   {
     concept: 'Mutation in Functions',
     pythonModel: 'Mutating a list inside a function affects caller; `return a, b` returns a tuple',
-    cModel: 'Scalar arguments copy by value; mutate caller state via `&x` and `int *p`',
-    examRule: 'To modify a caller’s pointer (e.g. linked list `head`), pass `Node **head`.',
+    cModel: 'A function receives copies of its arguments. Pass `&x` to a parameter such as `int *p` to let it change x.',
+    examRule: 'To change a list’s `head` pointer in the caller, pass its address to a parameter such as `Node **head`.',
   },
   {
     concept: 'Errors & Missing Values',
     pythonModel: 'Raises exceptions (`IndexError`, `ValueError`); `None` for missing values',
-    cModel: 'Returns error codes (`-1`, `0`, `NULL`); silent Undefined Behavior on bad memory',
-    examRule: 'Check return values of `malloc`, `fopen`, `fgets`, and `scanf` explicitly.',
+    cModel: 'Functions report errors through return values such as `-1`, `0`, or `NULL`. Invalid memory access causes undefined behavior.',
+    examRule: 'Check what `malloc`, `fopen`, `fgets`, and `scanf` return before using their results.',
   },
 ];
 
